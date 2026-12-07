@@ -1,0 +1,118 @@
+{
+    "project": "IT Knowledge Intelligence RAG System",
+    "dataset_summary": {
+        "total_questions": 15,
+        "answerable_questions": 13,
+        "unanswerable_questions": 2,
+        "top_k": 3,
+        "min_similarity": 0.825
+    },
+    "retrieval_performance": {
+        "selected_threshold": 0.825,
+        "top_k": 3,
+        "precision_at_k": 0.3589743589743589,
+        "recall_at_k": 0.9230769230769231,
+        "mrr": 1.0,
+        "unanswerable_retrieval_rate": 0.0
+    },
+    "threshold_comparison": [
+        {
+            "min_similarity": null,
+            "precision_at_k": 0.41025641025641024,
+            "recall_at_k": 1.0,
+            "mrr": 1.0,
+            "unanswerable_retrieval_rate": 1.0
+        },
+        {
+            "min_similarity": 0.8,
+            "precision_at_k": 0.41025641025641024,
+            "recall_at_k": 1.0,
+            "mrr": 1.0,
+            "unanswerable_retrieval_rate": 1.0
+        },
+        {
+            "min_similarity": 0.81,
+            "precision_at_k": 0.3846153846153845,
+            "recall_at_k": 0.9615384615384616,
+            "mrr": 1.0,
+            "unanswerable_retrieval_rate": 0.5
+        },
+        {
+            "min_similarity": 0.82,
+            "precision_at_k": 0.3846153846153845,
+            "recall_at_k": 0.9615384615384616,
+            "mrr": 1.0,
+            "unanswerable_retrieval_rate": 0.5
+        },
+        {
+            "min_similarity": 0.825,
+            "precision_at_k": 0.3589743589743589,
+            "recall_at_k": 0.9230769230769231,
+            "mrr": 1.0,
+            "unanswerable_retrieval_rate": 0.0
+        },
+        {
+            "min_similarity": 0.83,
+            "precision_at_k": 0.3589743589743589,
+            "recall_at_k": 0.9230769230769231,
+            "mrr": 1.0,
+            "unanswerable_retrieval_rate": 0.0
+        },
+        {
+            "min_similarity": 0.835,
+            "precision_at_k": 0.3589743589743589,
+            "recall_at_k": 0.9230769230769231,
+            "mrr": 1.0,
+            "unanswerable_retrieval_rate": 0.0
+        },
+        {
+            "min_similarity": 0.84,
+            "precision_at_k": 0.3076923076923077,
+            "recall_at_k": 0.8076923076923077,
+            "mrr": 0.8461538461538461,
+            "unanswerable_retrieval_rate": 0.0
+        },
+        {
+            "min_similarity": 0.85,
+            "precision_at_k": 0.20512820512820512,
+            "recall_at_k": 0.5384615384615384,
+            "mrr": 0.6153846153846154,
+            "unanswerable_retrieval_rate": 0.0
+        }
+    ],
+    "generation_performance": {
+        "answerable_questions": 13,
+        "unanswerable_questions": 2,
+        "fact_coverage_exact_match": 0.1218,
+        "source_precision": 1.0,
+        "abstention_accuracy": 1.0
+    },
+    "llm_judge": {
+        "overall": {
+            "faithfulness": 1.0,
+            "answer_relevance": 1.0,
+            "answer_correctness": 0.9333,
+            "abstention": 1.0
+        },
+        "answerable": {
+            "faithfulness": 1.0,
+            "answer_relevance": 1.0,
+            "answer_correctness": 0.9231,
+            "abstention": 1.0
+        },
+        "unanswerable": {
+            "faithfulness": 1.0,
+            "answer_relevance": 1.0,
+            "answer_correctness": 1.0,
+            "abstention": 1.0
+        }
+    },
+    "evaluation_limitations": [
+        "The evaluation dataset contains only 15 questions, including 2 unanswerable questions.",
+        "Fact Coverage uses exact string matching and may underestimate semantically correct answers.",
+        "Source Precision measures unique document-level precision, not chunk-level relevance.",
+        "Abstention Accuracy uses keyword-based detection and may not recognize every possible refusal wording.",
+        "LLM-as-a-Judge scores are model-based evaluations, not human-verified ground truth.",
+        "The similarity threshold was selected using a small unanswerable sample and should not be treated as a universally optimal threshold."
+    ]
+}

@@ -1,0 +1,53 @@
+NETWORK ADMINISTRATION — QUICK REFERENCE
+
+SECTION: DNS
+DNS (Domain Name System) translates human-readable domain names into IP addresses.
+A DNS resolver receives a client query and helps locate the DNS records needed to
+resolve a name. Common record types include A (IPv4 address), AAAA (IPv6 address),
+CNAME (canonical name alias), and MX (mail exchange).
+
+SECTION: DHCP
+DHCP (Dynamic Host Configuration Protocol) automatically provides network
+configuration to clients. A typical DHCP lease process is commonly described as
+DORA: Discover, Offer, Request, Acknowledge. A lease is time-limited and may be
+renewed before it expires.
+
+SECTION: DEFAULT GATEWAY
+A default gateway is the router or Layer 3 device a host uses to reach destinations
+outside its local subnet. If the gateway is missing or incorrect, communication
+with remote networks may fail even when local communication works.
+
+SECTION: VLAN
+A VLAN (Virtual LAN) logically separates a switched network into distinct
+broadcast domains. Devices in different VLANs generally need Layer 3 routing to
+communicate with one another.
+
+
+SECTION: FIREWALL CONFIGURATION
+
+A firewall monitors and controls incoming and outgoing network traffic
+based on predefined security rules.
+
+Firewall rules commonly define:
+- Source IP address
+- Destination IP address
+- Protocol (TCP, UDP, ICMP)
+- Source and destination ports
+- Action (ALLOW, DENY, DROP)
+
+To configure a firewall, administrators should:
+1. Identify the network services that must be accessible.
+2. Define the source and destination IP addresses.
+3. Specify the required protocols and ports.
+4. Create rules to allow legitimate traffic.
+5. Block unnecessary or unauthorized traffic.
+6. Test the rules and review firewall logs.
+
+On Linux systems using UFW:
+- sudo ufw status
+- sudo ufw allow 22/tcp
+- sudo ufw deny 23/tcp
+- sudo ufw enable
+
+Administrators should avoid exposing unnecessary services
+and should verify that firewall rules do not block legitimate traffic.

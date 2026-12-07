@@ -1,0 +1,21 @@
+LINUX ADMINISTRATION — QUICK REFERENCE
+
+SECTION: DISK USAGE
+The df command reports filesystem disk space usage. The du command estimates
+space used by files and directories. For human-readable output, administrators
+often use df -h and du -sh PATH.
+
+SECTION: PROCESS MANAGEMENT
+The ps command displays process information. The top command provides a
+continuously updated process view. The kill command sends a signal to a process;
+SIGTERM (15) requests graceful termination, while SIGKILL (9) forces termination.
+
+SECTION: PERMISSIONS
+Linux file permissions define read, write, and execute access for the owner,
+group, and others. The chmod command changes permission bits. The chown command
+changes file ownership.
+
+SECTION: SYSTEMD SERVICES
+On systemd-based distributions, systemctl is used to inspect and manage services.
+Examples include systemctl status SERVICE and systemctl restart SERVICE.
+Service names and availability vary by distribution and installed software.

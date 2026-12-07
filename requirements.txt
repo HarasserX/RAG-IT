@@ -1,0 +1,19 @@
+# Core document processing
+pymupdf>=1.24,<2
+tiktoken>=0.7,<1
+
+# Embeddings and vector database
+sentence-transformers>=3.0,<6
+chromadb>=0.5,<2
+
+# LLM integration and configuration
+openai>=1.40,<3
+python-dotenv>=1.0,<2
+
+# Data and evaluation
+numpy>=1.26,<3
+pandas>=2.2,<4
+scikit-learn>=1.5,<2
+
+# Testing
+pytest>=8,<10

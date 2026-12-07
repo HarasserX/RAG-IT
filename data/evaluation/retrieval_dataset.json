@@ -1,0 +1,240 @@
+[
+    {
+        "id": "Q001",
+        "question": "How do I configure a firewall?",
+        "relevant_chunk_ids": [
+            "7b9a865901d6def6",
+            "aeda5b8541fb7105"
+        ],
+        "expected_answer": [
+            "Allow legitimate traffic",
+            "Block unnecessary or unauthorized traffic",
+            "Define source and destination IP addresses, protocols, and ports",
+            "Test firewall rules and review firewall logs"
+        ],
+        "expected_sources": [
+            "network_guide.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": "Q002",
+        "question": "How can I set up firewall rules on Linux?",
+        "relevant_chunk_ids": [
+            "7b9a865901d6def6",
+            "aeda5b8541fb7105"
+        ],
+        "expected_answer": [
+            "Use UFW to configure firewall rules",
+            "Allow required ports",
+            "Deny unnecessary ports",
+            "Enable and check the firewall"
+        ],
+        "expected_sources": [
+            "network_guide.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": "Q003",
+        "question": "How do I allow SSH and block Telnet using UFW?",
+        "relevant_chunk_ids": [
+            "7b9a865901d6def6",
+            "aeda5b8541fb7105"
+        ],
+        "expected_answer": [
+            "sudo ufw allow 22/tcp",
+            "sudo ufw deny 23/tcp",
+            "sudo ufw enable",
+            "sudo ufw status"
+        ],
+        "expected_sources": [
+            "network_guide.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": "Q004",
+        "question": "What is DNS and what are some common DNS record types?",
+        "relevant_chunk_ids": [
+            "aeda5b8541fb7105"
+        ],
+        "expected_answer": [
+            "DNS translates human-readable domain names into IP addresses",
+            "A records represent IPv4 addresses",
+            "AAAA records represent IPv6 addresses",
+            "CNAME records represent canonical name aliases",
+            "MX records represent mail exchanges"
+        ],
+        "expected_sources": [
+            "network_guide.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": "Q005",
+        "question": "What is Active Directory Domain Services and what does a domain controller do?",
+        "relevant_chunk_ids": [
+            "832c562aa859cac7"
+        ],
+        "expected_answer": [
+            "AD DS manages users, computers, groups, and other directory objects in a domain",
+            "A domain controller hosts AD DS",
+            "A domain controller authenticates domain identities"
+        ],
+        "expected_sources": [
+            "windows_server_guide.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": "Q006",
+        "question": "How are Group Policy Objects used in an Active Directory environment?",
+        "relevant_chunk_ids": [
+            "832c562aa859cac7"
+        ],
+        "expected_answer": [
+            "Group Policy centrally manages configuration settings for users and computers",
+            "GPOs can be linked to sites, domains, and organizational units",
+            "Policy application depends on scope, inheritance, filtering, and processing rules"
+        ],
+        "expected_sources": [
+            "windows_server_guide.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": "Q007",
+        "question": "What settings can an account lockout policy define?",
+        "relevant_chunk_ids": [
+            "832c562aa859cac7"
+        ],
+        "expected_answer": [
+            "Account lockout threshold",
+            "Account lockout duration",
+            "Reset counter",
+            "Relevant policy and security events can help diagnose repeated lockouts"
+        ],
+        "expected_sources": [
+            "windows_server_guide.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": "Q008",
+        "question": "Which Linux commands show filesystem disk usage and directory size?",
+        "relevant_chunk_ids": [
+            "09451bdcead52a7a"
+        ],
+        "expected_answer": [
+            "df reports filesystem disk space usage",
+            "du estimates space used by files and directories",
+            "df -h provides human-readable filesystem usage",
+            "du -sh PATH provides a human-readable directory size"
+        ],
+        "expected_sources": [
+            "linux_guide.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": "Q009",
+        "question": "How can I inspect running processes and terminate a process in Linux?",
+        "relevant_chunk_ids": [
+            "09451bdcead52a7a"
+        ],
+        "expected_answer": [
+            "ps displays process information",
+            "top provides a continuously updated process view",
+            "kill sends a signal to a process",
+            "SIGTERM (15) requests graceful termination",
+            "SIGKILL (9) forces termination"
+        ],
+        "expected_sources": [
+            "linux_guide.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": "Q010",
+        "question": "Which commands change Linux file permissions and ownership?",
+        "relevant_chunk_ids": [
+            "09451bdcead52a7a"
+        ],
+        "expected_answer": [
+            "chmod changes permission bits",
+            "chown changes file ownership",
+            "Linux permissions define read, write, and execute access for owner, group, and others"
+        ],
+        "expected_sources": [
+            "linux_guide.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": "Q011",
+        "question": "What is a primary key and what constraints must it satisfy?",
+        "relevant_chunk_ids": [
+            "e3af9d34defb88f4"
+        ],
+        "expected_answer": [
+            "A primary key uniquely identifies each row in a table",
+            "A primary key must be unique",
+            "A primary key cannot contain NULL values",
+            "A primary key constraint may consist of one or more columns"
+        ],
+        "expected_sources": [
+            "database_guide.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": "Q012",
+        "question": "What is the purpose of a foreign key in a relational database?",
+        "relevant_chunk_ids": [
+            "e3af9d34defb88f4"
+        ],
+        "expected_answer": [
+            "A foreign key enforces a relationship between columns in different tables or rows in the same table",
+            "It helps maintain referential integrity",
+            "Referenced values must exist subject to the database engine's constraint rules"
+        ],
+        "expected_sources": [
+            "database_guide.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": "Q013",
+        "question": "What do the four ACID properties mean in database transactions?",
+        "relevant_chunk_ids": [
+            "e3af9d34defb88f4"
+        ],
+        "expected_answer": [
+            "Atomicity means a transaction is all-or-nothing",
+            "Consistency means a transaction preserves defined database rules",
+            "Isolation concerns concurrent transactions",
+            "Durability means committed changes persist"
+        ],
+        "expected_sources": [
+            "database_guide.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": "Q014",
+        "question": "How do I configure a VPN server using these knowledge-base documents?",
+        "relevant_chunk_ids": [],
+        "expected_answer": [],
+        "expected_sources": [],
+        "answerable": false
+    },
+    {
+        "id": "Q015",
+        "question": "How do I implement a 3-2-1 backup strategy using these knowledge-base documents?",
+        "relevant_chunk_ids": [],
+        "expected_answer": [],
+        "expected_sources": [],
+        "answerable": false
+    }
+]

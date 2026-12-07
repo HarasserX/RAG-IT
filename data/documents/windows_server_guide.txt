@@ -1,0 +1,23 @@
+WINDOWS SERVER — QUICK REFERENCE
+
+SECTION: ACTIVE DIRECTORY
+Active Directory Domain Services (AD DS) is Microsoft's directory service for
+managing users, computers, groups, and other directory objects in a domain.
+A domain controller hosts AD DS and authenticates domain identities.
+
+SECTION: GROUP POLICY
+Group Policy is used to centrally manage configuration settings for users and
+computers in an Active Directory environment. Group Policy Objects (GPOs) can be
+linked to sites, domains, and organizational units (OUs). Policy application
+depends on scope, inheritance, filtering, and processing rules.
+
+SECTION: DOMAIN NAME RESOLUTION
+Domain-joined Windows clients rely on DNS to locate domain services such as
+domain controllers. Incorrect DNS configuration can prevent a client from
+locating a domain controller even if basic IP connectivity exists.
+
+SECTION: ACCOUNT LOCKOUT
+Account lockout policies can limit repeated failed sign-in attempts. The policy
+settings may define an account lockout threshold, duration, and reset counter.
+Administrators should inspect relevant policy and security events when diagnosing
+repeated lockouts.

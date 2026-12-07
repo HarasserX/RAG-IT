@@ -1,0 +1,343 @@
+{
+    "total_questions": 15,
+    "top_k": 3,
+    "min_similarity": 0.825,
+    "details": [
+        {
+            "id": "Q001",
+            "question": "How do I configure a firewall?",
+            "answerable": true,
+            "expected_facts": [
+                "Allow legitimate traffic",
+                "Block unnecessary or unauthorized traffic",
+                "Define source and destination IP addresses, protocols, and ports",
+                "Test firewall rules and review firewall logs"
+            ],
+            "expected_sources": [
+                "network_guide.txt"
+            ],
+            "answer": "**Allow the traffic your services need and block the rest.** To configure a firewall:\n\n1. Identify which services must be accessible and which source IP addresses need access.\n2. For each service, specify the destination IP address, protocol (such as TCP or UDP), and required ports.\n3. Create `ALLOW` rules for legitimate traffic and `DENY` or `DROP` rules for unnecessary or unauthorized traffic.\n4. Test that required services are reachable and unwanted traffic is blocked. Review the firewall logs to verify the rules.\n\nOn Linux with UFW, the following example applies **if TCP port 22 should be accessible and TCP port 23 should be blocked**:\n\n```bash\nsudo ufw status\nsudo ufw allow 22/tcp\nsudo ufw deny 23/tcp\nsudo ufw enable\n```\n\nSource: `network_guide.txt`, “Firewall Configuration” (chunks `aeda5b8541fb7105` and `7b9a865901d6def6`).",
+            "sources": [
+                {
+                    "source": "network_guide.txt",
+                    "page": null,
+                    "chunk_id": "7b9a865901d6def6",
+                    "similarity": 0.8943430185317993
+                },
+                {
+                    "source": "network_guide.txt",
+                    "page": null,
+                    "chunk_id": "aeda5b8541fb7105",
+                    "similarity": 0.8491731286048889
+                }
+            ],
+            "retrieved_chunks": 2
+        },
+        {
+            "id": "Q002",
+            "question": "How can I set up firewall rules on Linux?",
+            "answerable": true,
+            "expected_facts": [
+                "Use UFW to configure firewall rules",
+                "Allow required ports",
+                "Deny unnecessary ports",
+                "Enable and check the firewall"
+            ],
+            "expected_sources": [
+                "network_guide.txt"
+            ],
+            "answer": "On Linux systems that use **UFW**, start by identifying which services need to be accessible. For each rule, decide which source and destination IP addresses, protocol, and ports it should cover. Allow required traffic and block unnecessary or unauthorized traffic.\n\nFor example, **if TCP port 22 should be accessible and TCP port 23 should be blocked**, use:\n\n```bash\nsudo ufw status       # Check the current firewall status\nsudo ufw allow 22/tcp # Allow traffic on TCP port 22\nsudo ufw deny 23/tcp  # Block traffic on TCP port 23\nsudo ufw enable       # Enable the firewall\n```\n\nChoose ports based on the services you need. After enabling the firewall, test that required services are still reachable and review the firewall logs to verify that the rules work as intended.\n\nSource: `network_guide.txt`, chunk `7b9a865901d6def6`.",
+            "sources": [
+                {
+                    "source": "network_guide.txt",
+                    "page": null,
+                    "chunk_id": "7b9a865901d6def6",
+                    "similarity": 0.9065242409706116
+                }
+            ],
+            "retrieved_chunks": 1
+        },
+        {
+            "id": "Q003",
+            "question": "How do I allow SSH and block Telnet using UFW?",
+            "answerable": true,
+            "expected_facts": [
+                "sudo ufw allow 22/tcp",
+                "sudo ufw deny 23/tcp",
+                "sudo ufw enable",
+                "sudo ufw status"
+            ],
+            "expected_sources": [
+                "network_guide.txt"
+            ],
+            "answer": "Allow SSH on TCP port 22 and block Telnet on TCP port 23:\n\n```bash\nsudo ufw allow 22/tcp\nsudo ufw deny 23/tcp\n```\n\nIf UFW is not already enabled, run `sudo ufw enable`. Then run `sudo ufw status` to verify the rules.\n\nSource: `network_guide.txt`, chunk `7b9a865901d6def6`.",
+            "sources": [
+                {
+                    "source": "network_guide.txt",
+                    "page": null,
+                    "chunk_id": "7b9a865901d6def6",
+                    "similarity": 0.8385434150695801
+                }
+            ],
+            "retrieved_chunks": 1
+        },
+        {
+            "id": "Q004",
+            "question": "What is DNS and what are some common DNS record types?",
+            "answerable": true,
+            "expected_facts": [
+                "DNS translates human-readable domain names into IP addresses",
+                "A records represent IPv4 addresses",
+                "AAAA records represent IPv6 addresses",
+                "CNAME records represent canonical name aliases",
+                "MX records represent mail exchanges"
+            ],
+            "expected_sources": [
+                "network_guide.txt"
+            ],
+            "answer": "DNS (Domain Name System) translates human-readable domain names into IP addresses. Common DNS record types include:\n\n- **A:** Maps a name to an IPv4 address.\n- **AAAA:** Maps a name to an IPv6 address.\n- **CNAME:** Points an alias to its canonical name.\n- **MX:** Identifies the mail exchange for a domain.\n\nSource: `network_guide.txt`, DNS section (chunk `aeda5b8541fb7105`).",
+            "sources": [
+                {
+                    "source": "network_guide.txt",
+                    "page": null,
+                    "chunk_id": "aeda5b8541fb7105",
+                    "similarity": 0.849514901638031
+                }
+            ],
+            "retrieved_chunks": 1
+        },
+        {
+            "id": "Q005",
+            "question": "What is Active Directory Domain Services and what does a domain controller do?",
+            "answerable": true,
+            "expected_facts": [
+                "AD DS manages users, computers, groups, and other directory objects in a domain",
+                "A domain controller hosts AD DS",
+                "A domain controller authenticates domain identities"
+            ],
+            "expected_sources": [
+                "windows_server_guide.txt"
+            ],
+            "answer": "Active Directory Domain Services (AD DS) is Microsoft’s directory service for managing users, computers, groups, and other objects in a domain. A domain controller hosts AD DS and authenticates domain identities, such as users signing in.\n\nSource: *windows_server_guide.txt*, “Active Directory” (chunk `832c562aa859cac7`).",
+            "sources": [
+                {
+                    "source": "windows_server_guide.txt",
+                    "page": null,
+                    "chunk_id": "832c562aa859cac7",
+                    "similarity": 0.8854668736457825
+                }
+            ],
+            "retrieved_chunks": 1
+        },
+        {
+            "id": "Q006",
+            "question": "How are Group Policy Objects used in an Active Directory environment?",
+            "answerable": true,
+            "expected_facts": [
+                "Group Policy centrally manages configuration settings for users and computers",
+                "GPOs can be linked to sites, domains, and organizational units",
+                "Policy application depends on scope, inheritance, filtering, and processing rules"
+            ],
+            "expected_sources": [
+                "windows_server_guide.txt"
+            ],
+            "answer": "Administrators use Group Policy Objects (GPOs) to centrally manage settings for users and computers in Active Directory. They can link a GPO to a site, domain, or organizational unit (OU). Whether its settings apply to a particular user or computer depends on scope, inheritance, filtering, and processing rules.\n\nSource: `windows_server_guide.txt`, “Group Policy” (chunk `832c562aa859cac7`).",
+            "sources": [
+                {
+                    "source": "windows_server_guide.txt",
+                    "page": null,
+                    "chunk_id": "832c562aa859cac7",
+                    "similarity": 0.8787313103675842
+                }
+            ],
+            "retrieved_chunks": 1
+        },
+        {
+            "id": "Q007",
+            "question": "What settings can an account lockout policy define?",
+            "answerable": true,
+            "expected_facts": [
+                "Account lockout threshold",
+                "Account lockout duration",
+                "Reset counter",
+                "Relevant policy and security events can help diagnose repeated lockouts"
+            ],
+            "expected_sources": [
+                "windows_server_guide.txt"
+            ],
+            "answer": "An account lockout policy can define:\n\n- **Lockout threshold:** how many failed sign-in attempts trigger a lockout.\n- **Lockout duration:** how long the account remains locked.\n- **Reset counter:** when the count of failed sign-in attempts resets.\n\nSource: `windows_server_guide.txt`, “Account Lockout” (chunk `832c562aa859cac7`).",
+            "sources": [
+                {
+                    "source": "windows_server_guide.txt",
+                    "page": null,
+                    "chunk_id": "832c562aa859cac7",
+                    "similarity": 0.8708222508430481
+                }
+            ],
+            "retrieved_chunks": 1
+        },
+        {
+            "id": "Q008",
+            "question": "Which Linux commands show filesystem disk usage and directory size?",
+            "answerable": true,
+            "expected_facts": [
+                "df reports filesystem disk space usage",
+                "du estimates space used by files and directories",
+                "df -h provides human-readable filesystem usage",
+                "du -sh PATH provides a human-readable directory size"
+            ],
+            "expected_sources": [
+                "linux_guide.txt"
+            ],
+            "answer": "- `df -h` shows filesystem disk space usage in human-readable units.\n- `du -sh PATH` estimates the total space used by the directory at `PATH` in human-readable units.\n\nSource: `linux_guide.txt`, “Disk Usage” (chunk `09451bdcead52a7a`).",
+            "sources": [
+                {
+                    "source": "linux_guide.txt",
+                    "page": null,
+                    "chunk_id": "09451bdcead52a7a",
+                    "similarity": 0.8867554664611816
+                }
+            ],
+            "retrieved_chunks": 1
+        },
+        {
+            "id": "Q009",
+            "question": "How can I inspect running processes and terminate a process in Linux?",
+            "answerable": true,
+            "expected_facts": [
+                "ps displays process information",
+                "top provides a continuously updated process view",
+                "kill sends a signal to a process",
+                "SIGTERM (15) requests graceful termination",
+                "SIGKILL (9) forces termination"
+            ],
+            "expected_sources": [
+                "linux_guide.txt"
+            ],
+            "answer": "Use `ps` for a snapshot of running processes or `top` for a continuously updated view.\n\nTo terminate a process, use `kill` to send it **SIGTERM (15)** first. This asks the process to exit gracefully. If it does not exit, **SIGKILL (9)** forces termination.\n\nSource: `linux_guide.txt`, “Process Management” (chunk `09451bdcead52a7a`).",
+            "sources": [
+                {
+                    "source": "linux_guide.txt",
+                    "page": null,
+                    "chunk_id": "09451bdcead52a7a",
+                    "similarity": 0.8416124582290649
+                }
+            ],
+            "retrieved_chunks": 1
+        },
+        {
+            "id": "Q010",
+            "question": "Which commands change Linux file permissions and ownership?",
+            "answerable": true,
+            "expected_facts": [
+                "chmod changes permission bits",
+                "chown changes file ownership",
+                "Linux permissions define read, write, and execute access for owner, group, and others"
+            ],
+            "expected_sources": [
+                "linux_guide.txt"
+            ],
+            "answer": "`chmod` changes file permissions, and `chown` changes file ownership.\n\nSource: `linux_guide.txt`, “Permissions” (chunk `09451bdcead52a7a`).",
+            "sources": [
+                {
+                    "source": "linux_guide.txt",
+                    "page": null,
+                    "chunk_id": "09451bdcead52a7a",
+                    "similarity": 0.8591574430465698
+                }
+            ],
+            "retrieved_chunks": 1
+        },
+        {
+            "id": "Q011",
+            "question": "What is a primary key and what constraints must it satisfy?",
+            "answerable": true,
+            "expected_facts": [
+                "A primary key uniquely identifies each row in a table",
+                "A primary key must be unique",
+                "A primary key cannot contain NULL values",
+                "A primary key constraint may consist of one or more columns"
+            ],
+            "expected_sources": [
+                "database_guide.txt"
+            ],
+            "answer": "A **primary key** is a column or combination of columns that uniquely identifies each row in a table. No two rows may have the same primary key value, and no column in the key may contain `NULL`. A table has only one primary key constraint, even if the key spans multiple columns.\n\nSource: `database_guide.txt`, “PRIMARY KEY” (chunk `e3af9d34defb88f4`).",
+            "sources": [
+                {
+                    "source": "database_guide.txt",
+                    "page": null,
+                    "chunk_id": "e3af9d34defb88f4",
+                    "similarity": 0.8430095314979553
+                }
+            ],
+            "retrieved_chunks": 1
+        },
+        {
+            "id": "Q012",
+            "question": "What is the purpose of a foreign key in a relational database?",
+            "answerable": true,
+            "expected_facts": [
+                "A foreign key enforces a relationship between columns in different tables or rows in the same table",
+                "It helps maintain referential integrity",
+                "Referenced values must exist subject to the database engine's constraint rules"
+            ],
+            "expected_sources": [
+                "database_guide.txt"
+            ],
+            "answer": "A foreign key maintains **referential integrity**: it requires a value that refers to another row to match an existing value in the referenced table. The referenced row can be in the same table or a different one.\n\nSource: `database_guide.txt`, “FOREIGN KEY” section.",
+            "sources": [
+                {
+                    "source": "database_guide.txt",
+                    "page": null,
+                    "chunk_id": "e3af9d34defb88f4",
+                    "similarity": 0.8394630551338196
+                }
+            ],
+            "retrieved_chunks": 1
+        },
+        {
+            "id": "Q013",
+            "question": "What do the four ACID properties mean in database transactions?",
+            "answerable": true,
+            "expected_facts": [
+                "Atomicity means a transaction is all-or-nothing",
+                "Consistency means a transaction preserves defined database rules",
+                "Isolation concerns concurrent transactions",
+                "Durability means committed changes persist"
+            ],
+            "expected_sources": [
+                "database_guide.txt"
+            ],
+            "answer": "- **Atomicity:** A transaction is all-or-nothing: either all of its changes take effect or none do.\n- **Consistency:** A transaction preserves the database’s defined rules.\n- **Isolation:** This concerns how transactions interact when they run at the same time.\n- **Durability:** Once a transaction is committed, its changes persist.\n\nSource: `database_guide.txt`, “Transaction ACID” (chunk `e3af9d34defb88f4`).",
+            "sources": [
+                {
+                    "source": "database_guide.txt",
+                    "page": null,
+                    "chunk_id": "e3af9d34defb88f4",
+                    "similarity": 0.8656586408615112
+                }
+            ],
+            "retrieved_chunks": 1
+        },
+        {
+            "id": "Q014",
+            "question": "How do I configure a VPN server using these knowledge-base documents?",
+            "answerable": false,
+            "expected_facts": [],
+            "expected_sources": [],
+            "answer": "I don't have enough relevant information to answer this question.",
+            "sources": [],
+            "retrieved_chunks": 0
+        },
+        {
+            "id": "Q015",
+            "question": "How do I implement a 3-2-1 backup strategy using these knowledge-base documents?",
+            "answerable": false,
+            "expected_facts": [],
+            "expected_sources": [],
+            "answer": "I don't have enough relevant information to answer this question.",
+            "sources": [],
+            "retrieved_chunks": 0
+        }
+    ]
+}

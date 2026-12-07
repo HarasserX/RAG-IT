@@ -1,0 +1,23 @@
+DATABASE FUNDAMENTALS — QUICK REFERENCE
+
+SECTION: INDEX
+A database index is a data structure that can help the database engine locate
+rows more efficiently without scanning every row. Indexes can improve some read
+queries but require storage and can add overhead to inserts, updates, and deletes.
+
+SECTION: PRIMARY KEY
+A primary key uniquely identifies each row in a table. A primary key must be
+unique and cannot contain NULL values. A table has one primary key constraint,
+which may consist of one or more columns.
+
+SECTION: FOREIGN KEY
+A foreign key is a constraint that enforces a relationship between columns in
+different tables, or between rows in the same table. It helps maintain
+referential integrity by requiring referenced values to exist, subject to the
+database engine's constraint rules.
+
+SECTION: TRANSACTION ACID
+ACID describes four transaction properties: Atomicity, Consistency, Isolation,
+and Durability. Atomicity means a transaction is all-or-nothing. Consistency
+means a transaction preserves defined database rules. Isolation concerns
+concurrent transactions. Durability means committed changes persist.

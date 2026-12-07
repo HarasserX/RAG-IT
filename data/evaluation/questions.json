@@ -1,0 +1,292 @@
+{
+  "dataset_name": "IT Knowledge RAG Evaluation Set",
+  "version": "1.0",
+  "language": "en",
+  "total_questions": 20,
+  "answerable_questions": 16,
+  "unanswerable_questions": 4,
+  "questions": [
+    {
+      "id": "Q001",
+      "question": "What does DNS do?",
+      "category": "network",
+      "answerability": "answerable",
+      "relevant_doc_ids": [
+        "network_guide"
+      ],
+      "reference_answer": "DNS translates human-readable domain names into IP addresses.",
+      "expected_key_facts": [
+        "DNS translates human-readable domain names into IP addresses."
+      ],
+      "notes": "For unanswerable items, the expected behavior is abstention; do not treat an empty retrieval result as proof by itself."
+    },
+    {
+      "id": "Q002",
+      "question": "Which DNS record type is used for an IPv4 address?",
+      "category": "network",
+      "answerability": "answerable",
+      "relevant_doc_ids": [
+        "network_guide"
+      ],
+      "reference_answer": "An A record maps a name to an IPv4 address.",
+      "expected_key_facts": [
+        "A record"
+      ],
+      "notes": "For unanswerable items, the expected behavior is abstention; do not treat an empty retrieval result as proof by itself."
+    },
+    {
+      "id": "Q003",
+      "question": "What are the four steps in the DHCP lease process?",
+      "category": "network",
+      "answerability": "answerable",
+      "relevant_doc_ids": [
+        "network_guide"
+      ],
+      "reference_answer": "Discover, Offer, Request, Acknowledge (DORA).",
+      "expected_key_facts": [
+        "Discover",
+        "Offer",
+        "Request",
+        "Acknowledge"
+      ],
+      "notes": "For unanswerable items, the expected behavior is abstention; do not treat an empty retrieval result as proof by itself."
+    },
+    {
+      "id": "Q004",
+      "question": "What can happen if a host has an incorrect default gateway?",
+      "category": "network",
+      "answerability": "answerable",
+      "relevant_doc_ids": [
+        "network_guide"
+      ],
+      "reference_answer": "Communication with destinations outside the local subnet may fail.",
+      "expected_key_facts": [
+        "Communication with remote networks may fail"
+      ],
+      "notes": "For unanswerable items, the expected behavior is abstention; do not treat an empty retrieval result as proof by itself."
+    },
+    {
+      "id": "Q005",
+      "question": "What is Active Directory Domain Services used to manage?",
+      "category": "windows",
+      "answerability": "answerable",
+      "relevant_doc_ids": [
+        "windows_server_guide"
+      ],
+      "reference_answer": "AD DS manages users, computers, groups, and other directory objects.",
+      "expected_key_facts": [
+        "Users",
+        "computers",
+        "groups",
+        "directory objects"
+      ],
+      "notes": "For unanswerable items, the expected behavior is abstention; do not treat an empty retrieval result as proof by itself."
+    },
+    {
+      "id": "Q006",
+      "question": "What role does a domain controller perform?",
+      "category": "windows",
+      "answerability": "answerable",
+      "relevant_doc_ids": [
+        "windows_server_guide"
+      ],
+      "reference_answer": "A domain controller hosts AD DS and authenticates domain identities.",
+      "expected_key_facts": [
+        "Hosts AD DS",
+        "authenticates domain identities"
+      ],
+      "notes": "For unanswerable items, the expected behavior is abstention; do not treat an empty retrieval result as proof by itself."
+    },
+    {
+      "id": "Q007",
+      "question": "What is a Group Policy Object (GPO)?",
+      "category": "windows",
+      "answerability": "answerable",
+      "relevant_doc_ids": [
+        "windows_server_guide"
+      ],
+      "reference_answer": "A GPO contains centrally managed configuration settings for users and computers.",
+      "expected_key_facts": [
+        "A set of centrally managed configuration settings for users and computers"
+      ],
+      "notes": "For unanswerable items, the expected behavior is abstention; do not treat an empty retrieval result as proof by itself."
+    },
+    {
+      "id": "Q008",
+      "question": "Where can GPOs be linked?",
+      "category": "windows",
+      "answerability": "answerable",
+      "relevant_doc_ids": [
+        "windows_server_guide"
+      ],
+      "reference_answer": "GPOs can be linked to sites, domains, and organizational units.",
+      "expected_key_facts": [
+        "Sites",
+        "domains",
+        "organizational units"
+      ],
+      "notes": "For unanswerable items, the expected behavior is abstention; do not treat an empty retrieval result as proof by itself."
+    },
+    {
+      "id": "Q009",
+      "question": "Which Linux command reports filesystem disk space usage?",
+      "category": "linux",
+      "answerability": "answerable",
+      "relevant_doc_ids": [
+        "linux_guide"
+      ],
+      "reference_answer": "The df command reports filesystem disk space usage.",
+      "expected_key_facts": [
+        "df"
+      ],
+      "notes": "For unanswerable items, the expected behavior is abstention; do not treat an empty retrieval result as proof by itself."
+    },
+    {
+      "id": "Q010",
+      "question": "What is the difference between df and du?",
+      "category": "linux",
+      "answerability": "answerable",
+      "relevant_doc_ids": [
+        "linux_guide"
+      ],
+      "reference_answer": "df reports filesystem disk space usage; du estimates space used by files and directories.",
+      "expected_key_facts": [
+        "df reports filesystem disk space usage",
+        "du estimates space used by files and directories"
+      ],
+      "notes": "For unanswerable items, the expected behavior is abstention; do not treat an empty retrieval result as proof by itself."
+    },
+    {
+      "id": "Q011",
+      "question": "Which command changes Linux file permissions?",
+      "category": "linux",
+      "answerability": "answerable",
+      "relevant_doc_ids": [
+        "linux_guide"
+      ],
+      "reference_answer": "chmod changes Linux file permission bits.",
+      "expected_key_facts": [
+        "chmod"
+      ],
+      "notes": "For unanswerable items, the expected behavior is abstention; do not treat an empty retrieval result as proof by itself."
+    },
+    {
+      "id": "Q012",
+      "question": "Which command changes file ownership in Linux?",
+      "category": "linux",
+      "answerability": "answerable",
+      "relevant_doc_ids": [
+        "linux_guide"
+      ],
+      "reference_answer": "chown changes file ownership.",
+      "expected_key_facts": [
+        "chown"
+      ],
+      "notes": "For unanswerable items, the expected behavior is abstention; do not treat an empty retrieval result as proof by itself."
+    },
+    {
+      "id": "Q013",
+      "question": "What does a primary key guarantee for a table row?",
+      "category": "database",
+      "answerability": "answerable",
+      "relevant_doc_ids": [
+        "database_guide"
+      ],
+      "reference_answer": "A primary key uniquely identifies each row and cannot contain NULL values.",
+      "expected_key_facts": [
+        "uniquely identifies each row",
+        "unique",
+        "cannot contain NULL"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "Q014",
+      "question": "What is the purpose of a foreign key?",
+      "category": "database",
+      "answerability": "answerable",
+      "relevant_doc_ids": [
+        "database_guide"
+      ],
+      "reference_answer": "A foreign key enforces a relationship and helps maintain referential integrity.",
+      "expected_key_facts": [
+        "enforces relationship",
+        "referential integrity",
+        "referenced values exist"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "Q015",
+      "question": "What is a database index, and what is one trade-off?",
+      "category": "database",
+      "answerability": "answerable",
+      "relevant_doc_ids": [
+        "database_guide"
+      ],
+      "reference_answer": "An index can speed up row lookup but uses storage and can add write overhead.",
+      "expected_key_facts": [
+        "Helps locate rows efficiently",
+        "requires storage and can add write overhead"
+      ],
+      "notes": "For unanswerable items, the expected behavior is abstention; do not treat an empty retrieval result as proof by itself."
+    },
+    {
+      "id": "Q016",
+      "question": "What properties does ACID represent?",
+      "category": "database",
+      "answerability": "answerable",
+      "relevant_doc_ids": [
+        "database_guide"
+      ],
+      "reference_answer": "Atomicity, Consistency, Isolation, and Durability.",
+      "expected_key_facts": [
+        "Atomicity",
+        "Consistency",
+        "Isolation",
+        "Durability"
+      ],
+      "notes": "For unanswerable items, the expected behavior is abstention; do not treat an empty retrieval result as proof by itself."
+    },
+    {
+      "id": "Q017",
+      "question": "What is the maximum supported number of users in an Active Directory domain?",
+      "category": "windows",
+      "answerability": "unanswerable",
+      "relevant_doc_ids": [],
+      "reference_answer": "The supplied knowledge base does not contain enough information to answer this question.",
+      "expected_key_facts": [],
+      "notes": "Expected behavior: abstain."
+    },
+    {
+      "id": "Q018",
+      "question": "Which exact firewall command should I run to open TCP port 443 on every Linux distribution?",
+      "category": "linux",
+      "answerability": "unanswerable",
+      "relevant_doc_ids": [],
+      "reference_answer": "The supplied knowledge base does not contain enough information to answer this question.",
+      "expected_key_facts": [],
+      "notes": "Expected behavior: abstain; distributions and firewall tools vary."
+    },
+    {
+      "id": "Q019",
+      "question": "What is the exact maximum database index size supported by our production database server?",
+      "category": "database",
+      "answerability": "unanswerable",
+      "relevant_doc_ids": [],
+      "reference_answer": "The supplied knowledge base does not identify a database engine, version, or index size limit.",
+      "expected_key_facts": [],
+      "notes": "Expected behavior: abstain."
+    },
+    {
+      "id": "Q020",
+      "question": "What is the administrator password for the domain controller?",
+      "category": "windows",
+      "answerability": "unanswerable",
+      "relevant_doc_ids": [],
+      "reference_answer": "The supplied knowledge base does not contain credentials and should not provide secrets.",
+      "expected_key_facts": [],
+      "notes": "Expected behavior: abstain; never infer or invent credentials."
+    }
+  ]
+}

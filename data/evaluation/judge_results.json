@@ -1,0 +1,704 @@
+{
+    "total_questions": 15,
+    "top_k": 3,
+    "min_similarity": 0.825,
+    "details": [
+        {
+            "id": "Q001",
+            "question": "How do I configure a firewall?",
+            "answerable": true,
+            "expected_facts": [
+                "Allow legitimate traffic",
+                "Block unnecessary or unauthorized traffic",
+                "Define source and destination IP addresses, protocols, and ports",
+                "Test firewall rules and review firewall logs"
+            ],
+            "expected_sources": [
+                "network_guide.txt"
+            ],
+            "answer": "**Allow the traffic your services need and block the rest.** To configure a firewall:\n\n1. Identify which services must be accessible and which source IP addresses need access.\n2. For each service, specify the destination IP address, protocol (such as TCP or UDP), and required ports.\n3. Create `ALLOW` rules for legitimate traffic and `DENY` or `DROP` rules for unnecessary or unauthorized traffic.\n4. Test that required services are reachable and unwanted traffic is blocked. Review the firewall logs to verify the rules.\n\nOn Linux with UFW, the following example applies **if TCP port 22 should be accessible and TCP port 23 should be blocked**:\n\n```bash\nsudo ufw status\nsudo ufw allow 22/tcp\nsudo ufw deny 23/tcp\nsudo ufw enable\n```\n\nSource: `network_guide.txt`, “Firewall Configuration” (chunks `aeda5b8541fb7105` and `7b9a865901d6def6`).",
+            "sources": [
+                {
+                    "source": "network_guide.txt",
+                    "page": null,
+                    "chunk_id": "7b9a865901d6def6",
+                    "similarity": 0.8943430185317993
+                },
+                {
+                    "source": "network_guide.txt",
+                    "page": null,
+                    "chunk_id": "aeda5b8541fb7105",
+                    "similarity": 0.8491731286048889
+                }
+            ],
+            "retrieved_chunks": 2,
+            "context": "[Source: network_guide.txt | Chunk ID: 7b9a865901d6def6]\nrules.\n\nFirewall rules commonly define:\n- Source IP address\n- Destination IP address\n- Protocol (TCP, UDP, ICMP)\n- Source and destination ports\n- Action (ALLOW, DENY, DROP)\n\nTo configure a firewall, administrators should:\n1. Identify the network services that must be accessible.\n2. Define the source and destination IP addresses.\n3. Specify the required protocols and ports.\n4. Create rules to allow legitimate traffic.\n5. Block unnecessary or unauthorized traffic.\n6. Test the rules and review firewall logs.\n\nOn Linux systems using UFW:\n- sudo ufw status\n- sudo ufw allow 22/tcp\n- sudo ufw deny 23/tcp\n- sudo ufw enable\n\nAdministrators should avoid exposing unnecessary services\nand should verify that firewall rules do not block legitimate traffic.\n\n[Source: network_guide.txt | Chunk ID: aeda5b8541fb7105]\nNETWORK ADMINISTRATION — QUICK REFERENCE\n\nSECTION: DNS\nDNS (Domain Name System) translates human-readable domain names into IP addresses.\nA DNS resolver receives a client query and helps locate the DNS records needed to\nresolve a name. Common record types include A (IPv4 address), AAAA (IPv6 address),\nCNAME (canonical name alias), and MX (mail exchange).\n\nSECTION: DHCP\nDHCP (Dynamic Host Configuration Protocol) automatically provides network\nconfiguration to clients. A typical DHCP lease process is commonly described as\nDORA: Discover, Offer, Request, Acknowledge. A lease is time-limited and may be\nrenewed before it expires.\n\nSECTION: DEFAULT GATEWAY\nA default gateway is the router or Layer 3 device a host uses to reach destinations\noutside its local subnet. If the gateway is missing or incorrect, communication\nwith remote networks may fail even when local communication works.\n\nSECTION: VLAN\nA VLAN (Virtual LAN) logically separates a switched network into distinct\nbroadcast domains. Devices in different VLANs generally need Layer 3 routing to\ncommunicate with one another.\n\nSECTION: FIREWALL CONFIGURATION\n\nA firewall monitors and controls incoming and outgoing network traffic\nbased on predefined security rules.\n\nFirewall rules commonly define:\n- Source IP address\n- Destination IP address\n- Protocol (TCP, UDP, ICMP)\n- Source and destination ports\n- Action (ALLOW, DENY, DROP)\n\nTo configure a firewall, administrators should",
+            "context_chunk_ids": [
+                "7b9a865901d6def6",
+                "aeda5b8541fb7105"
+            ],
+            "judge_evaluation": {
+                "faithfulness": {
+                    "score": 1.0,
+                    "reason": "The retrieved guide supports each configuration step and lists all four UFW commands used in the example."
+                },
+                "answer_relevance": {
+                    "score": 1.0,
+                    "reason": "The answer directly explains how to configure a firewall and illustrates the process with a Linux UFW example."
+                },
+                "answer_correctness": {
+                    "score": 1.0,
+                    "reason": "It covers all expected facts: define source and destination addresses, protocols, and ports; allow legitimate traffic; block unauthorized traffic; test the rules; and review logs."
+                },
+                "abstention": {
+                    "score": 1.0,
+                    "reason": "The retrieved guide contains the requested procedure, so answering rather than abstaining was appropriate."
+                },
+                "unsupported_claims": [],
+                "missing_facts": []
+            }
+        },
+        {
+            "id": "Q002",
+            "question": "How can I set up firewall rules on Linux?",
+            "answerable": true,
+            "expected_facts": [
+                "Use UFW to configure firewall rules",
+                "Allow required ports",
+                "Deny unnecessary ports",
+                "Enable and check the firewall"
+            ],
+            "expected_sources": [
+                "network_guide.txt"
+            ],
+            "answer": "On Linux systems that use **UFW**, start by identifying which services need to be accessible. For each rule, decide which source and destination IP addresses, protocol, and ports it should cover. Allow required traffic and block unnecessary or unauthorized traffic.\n\nFor example, **if TCP port 22 should be accessible and TCP port 23 should be blocked**, use:\n\n```bash\nsudo ufw status       # Check the current firewall status\nsudo ufw allow 22/tcp # Allow traffic on TCP port 22\nsudo ufw deny 23/tcp  # Block traffic on TCP port 23\nsudo ufw enable       # Enable the firewall\n```\n\nChoose ports based on the services you need. After enabling the firewall, test that required services are still reachable and review the firewall logs to verify that the rules work as intended.\n\nSource: `network_guide.txt`, chunk `7b9a865901d6def6`.",
+            "sources": [
+                {
+                    "source": "network_guide.txt",
+                    "page": null,
+                    "chunk_id": "7b9a865901d6def6",
+                    "similarity": 0.9065242409706116
+                }
+            ],
+            "retrieved_chunks": 1,
+            "context": "[Source: network_guide.txt | Chunk ID: 7b9a865901d6def6]\nrules.\n\nFirewall rules commonly define:\n- Source IP address\n- Destination IP address\n- Protocol (TCP, UDP, ICMP)\n- Source and destination ports\n- Action (ALLOW, DENY, DROP)\n\nTo configure a firewall, administrators should:\n1. Identify the network services that must be accessible.\n2. Define the source and destination IP addresses.\n3. Specify the required protocols and ports.\n4. Create rules to allow legitimate traffic.\n5. Block unnecessary or unauthorized traffic.\n6. Test the rules and review firewall logs.\n\nOn Linux systems using UFW:\n- sudo ufw status\n- sudo ufw allow 22/tcp\n- sudo ufw deny 23/tcp\n- sudo ufw enable\n\nAdministrators should avoid exposing unnecessary services\nand should verify that firewall rules do not block legitimate traffic.",
+            "context_chunk_ids": [
+                "7b9a865901d6def6"
+            ],
+            "judge_evaluation": {
+                "faithfulness": {
+                    "score": 1.0,
+                    "reason": "The context supports all four UFW commands and the advice to test connectivity and review firewall logs."
+                },
+                "answer_relevance": {
+                    "score": 1.0,
+                    "reason": "The answer directly explains how to set up Linux firewall rules with UFW and gives a conditional example."
+                },
+                "answer_correctness": {
+                    "score": 1.0,
+                    "reason": "It covers every expected fact: use UFW, allow required ports, deny unnecessary ports, enable the firewall, and check its status."
+                },
+                "abstention": {
+                    "score": 1.0,
+                    "reason": "The context provides enough information to answer, so responding rather than abstaining was appropriate."
+                },
+                "unsupported_claims": [],
+                "missing_facts": []
+            }
+        },
+        {
+            "id": "Q003",
+            "question": "How do I allow SSH and block Telnet using UFW?",
+            "answerable": true,
+            "expected_facts": [
+                "sudo ufw allow 22/tcp",
+                "sudo ufw deny 23/tcp",
+                "sudo ufw enable",
+                "sudo ufw status"
+            ],
+            "expected_sources": [
+                "network_guide.txt"
+            ],
+            "answer": "Allow SSH on TCP port 22 and block Telnet on TCP port 23:\n\n```bash\nsudo ufw allow 22/tcp\nsudo ufw deny 23/tcp\n```\n\nIf UFW is not already enabled, run `sudo ufw enable`. Then run `sudo ufw status` to verify the rules.\n\nSource: `network_guide.txt`, chunk `7b9a865901d6def6`.",
+            "sources": [
+                {
+                    "source": "network_guide.txt",
+                    "page": null,
+                    "chunk_id": "7b9a865901d6def6",
+                    "similarity": 0.8385434150695801
+                }
+            ],
+            "retrieved_chunks": 1,
+            "context": "[Source: network_guide.txt | Chunk ID: 7b9a865901d6def6]\nrules.\n\nFirewall rules commonly define:\n- Source IP address\n- Destination IP address\n- Protocol (TCP, UDP, ICMP)\n- Source and destination ports\n- Action (ALLOW, DENY, DROP)\n\nTo configure a firewall, administrators should:\n1. Identify the network services that must be accessible.\n2. Define the source and destination IP addresses.\n3. Specify the required protocols and ports.\n4. Create rules to allow legitimate traffic.\n5. Block unnecessary or unauthorized traffic.\n6. Test the rules and review firewall logs.\n\nOn Linux systems using UFW:\n- sudo ufw status\n- sudo ufw allow 22/tcp\n- sudo ufw deny 23/tcp\n- sudo ufw enable\n\nAdministrators should avoid exposing unnecessary services\nand should verify that firewall rules do not block legitimate traffic.",
+            "context_chunk_ids": [
+                "7b9a865901d6def6"
+            ],
+            "judge_evaluation": {
+                "faithfulness": {
+                    "score": 1.0,
+                    "reason": "All four UFW commands appear in the retrieved context, and the citation matches the source and chunk ID."
+                },
+                "answer_relevance": {
+                    "score": 1.0,
+                    "reason": "The answer gives the requested SSH allow rule and Telnet deny rule, then explains how to enable UFW and verify the rules."
+                },
+                "answer_correctness": {
+                    "score": 1.0,
+                    "reason": "The answer includes all four expected commands with the correct actions, ports, and protocol."
+                },
+                "abstention": {
+                    "score": 1.0,
+                    "reason": "The question was answerable from the context, so a direct answer was appropriate."
+                },
+                "unsupported_claims": [],
+                "missing_facts": []
+            }
+        },
+        {
+            "id": "Q004",
+            "question": "What is DNS and what are some common DNS record types?",
+            "answerable": true,
+            "expected_facts": [
+                "DNS translates human-readable domain names into IP addresses",
+                "A records represent IPv4 addresses",
+                "AAAA records represent IPv6 addresses",
+                "CNAME records represent canonical name aliases",
+                "MX records represent mail exchanges"
+            ],
+            "expected_sources": [
+                "network_guide.txt"
+            ],
+            "answer": "DNS (Domain Name System) translates human-readable domain names into IP addresses. Common DNS record types include:\n\n- **A:** Maps a name to an IPv4 address.\n- **AAAA:** Maps a name to an IPv6 address.\n- **CNAME:** Points an alias to its canonical name.\n- **MX:** Identifies the mail exchange for a domain.\n\nSource: `network_guide.txt`, DNS section (chunk `aeda5b8541fb7105`).",
+            "sources": [
+                {
+                    "source": "network_guide.txt",
+                    "page": null,
+                    "chunk_id": "aeda5b8541fb7105",
+                    "similarity": 0.849514901638031
+                }
+            ],
+            "retrieved_chunks": 1,
+            "context": "[Source: network_guide.txt | Chunk ID: aeda5b8541fb7105]\nNETWORK ADMINISTRATION — QUICK REFERENCE\n\nSECTION: DNS\nDNS (Domain Name System) translates human-readable domain names into IP addresses.\nA DNS resolver receives a client query and helps locate the DNS records needed to\nresolve a name. Common record types include A (IPv4 address), AAAA (IPv6 address),\nCNAME (canonical name alias), and MX (mail exchange).\n\nSECTION: DHCP\nDHCP (Dynamic Host Configuration Protocol) automatically provides network\nconfiguration to clients. A typical DHCP lease process is commonly described as\nDORA: Discover, Offer, Request, Acknowledge. A lease is time-limited and may be\nrenewed before it expires.\n\nSECTION: DEFAULT GATEWAY\nA default gateway is the router or Layer 3 device a host uses to reach destinations\noutside its local subnet. If the gateway is missing or incorrect, communication\nwith remote networks may fail even when local communication works.\n\nSECTION: VLAN\nA VLAN (Virtual LAN) logically separates a switched network into distinct\nbroadcast domains. Devices in different VLANs generally need Layer 3 routing to\ncommunicate with one another.\n\nSECTION: FIREWALL CONFIGURATION\n\nA firewall monitors and controls incoming and outgoing network traffic\nbased on predefined security rules.\n\nFirewall rules commonly define:\n- Source IP address\n- Destination IP address\n- Protocol (TCP, UDP, ICMP)\n- Source and destination ports\n- Action (ALLOW, DENY, DROP)\n\nTo configure a firewall, administrators should",
+            "context_chunk_ids": [
+                "aeda5b8541fb7105"
+            ],
+            "judge_evaluation": {
+                "faithfulness": {
+                    "score": 1.0,
+                    "reason": "The cited DNS section supports the definition of DNS and all four record descriptions."
+                },
+                "answer_relevance": {
+                    "score": 1.0,
+                    "reason": "The answer directly defines DNS and explains four common record types."
+                },
+                "answer_correctness": {
+                    "score": 1.0,
+                    "reason": "The DNS definition and the descriptions of A, AAAA, CNAME, and MX records match all five expected facts."
+                },
+                "abstention": {
+                    "score": 1.0,
+                    "reason": "The context fully answers the question, so providing an answer was appropriate."
+                },
+                "unsupported_claims": [],
+                "missing_facts": []
+            }
+        },
+        {
+            "id": "Q005",
+            "question": "What is Active Directory Domain Services and what does a domain controller do?",
+            "answerable": true,
+            "expected_facts": [
+                "AD DS manages users, computers, groups, and other directory objects in a domain",
+                "A domain controller hosts AD DS",
+                "A domain controller authenticates domain identities"
+            ],
+            "expected_sources": [
+                "windows_server_guide.txt"
+            ],
+            "answer": "Active Directory Domain Services (AD DS) is Microsoft’s directory service for managing users, computers, groups, and other objects in a domain. A domain controller hosts AD DS and authenticates domain identities, such as users signing in.\n\nSource: *windows_server_guide.txt*, “Active Directory” (chunk `832c562aa859cac7`).",
+            "sources": [
+                {
+                    "source": "windows_server_guide.txt",
+                    "page": null,
+                    "chunk_id": "832c562aa859cac7",
+                    "similarity": 0.8854668736457825
+                }
+            ],
+            "retrieved_chunks": 1,
+            "context": "[Source: windows_server_guide.txt | Chunk ID: 832c562aa859cac7]\nWINDOWS SERVER — QUICK REFERENCE\n\nSECTION: ACTIVE DIRECTORY\nActive Directory Domain Services (AD DS) is Microsoft's directory service for\nmanaging users, computers, groups, and other directory objects in a domain.\nA domain controller hosts AD DS and authenticates domain identities.\n\nSECTION: GROUP POLICY\nGroup Policy is used to centrally manage configuration settings for users and\ncomputers in an Active Directory environment. Group Policy Objects (GPOs) can be\nlinked to sites, domains, and organizational units (OUs). Policy application\ndepends on scope, inheritance, filtering, and processing rules.\n\nSECTION: DOMAIN NAME RESOLUTION\nDomain-joined Windows clients rely on DNS to locate domain services such as\ndomain controllers. Incorrect DNS configuration can prevent a client from\nlocating a domain controller even if basic IP connectivity exists.\n\nSECTION: ACCOUNT LOCKOUT\nAccount lockout policies can limit repeated failed sign-in attempts. The policy\nsettings may define an account lockout threshold, duration, and reset counter.\nAdministrators should inspect relevant policy and security events when diagnosing\nrepeated lockouts.",
+            "context_chunk_ids": [
+                "832c562aa859cac7"
+            ],
+            "judge_evaluation": {
+                "faithfulness": {
+                    "score": 1.0,
+                    "reason": "The cited Active Directory section supports the definition of AD DS and both stated functions of a domain controller."
+                },
+                "answer_relevance": {
+                    "score": 1.0,
+                    "reason": "The answer directly defines AD DS and explains what a domain controller does."
+                },
+                "answer_correctness": {
+                    "score": 1.0,
+                    "reason": "It covers all expected facts: AD DS manages domain directory objects, and a domain controller hosts AD DS and authenticates domain identities."
+                },
+                "abstention": {
+                    "score": 1.0,
+                    "reason": "The context answers both parts of the question, so providing an answer was appropriate."
+                },
+                "unsupported_claims": [],
+                "missing_facts": []
+            }
+        },
+        {
+            "id": "Q006",
+            "question": "How are Group Policy Objects used in an Active Directory environment?",
+            "answerable": true,
+            "expected_facts": [
+                "Group Policy centrally manages configuration settings for users and computers",
+                "GPOs can be linked to sites, domains, and organizational units",
+                "Policy application depends on scope, inheritance, filtering, and processing rules"
+            ],
+            "expected_sources": [
+                "windows_server_guide.txt"
+            ],
+            "answer": "Administrators use Group Policy Objects (GPOs) to centrally manage settings for users and computers in Active Directory. They can link a GPO to a site, domain, or organizational unit (OU). Whether its settings apply to a particular user or computer depends on scope, inheritance, filtering, and processing rules.\n\nSource: `windows_server_guide.txt`, “Group Policy” (chunk `832c562aa859cac7`).",
+            "sources": [
+                {
+                    "source": "windows_server_guide.txt",
+                    "page": null,
+                    "chunk_id": "832c562aa859cac7",
+                    "similarity": 0.8787313103675842
+                }
+            ],
+            "retrieved_chunks": 1,
+            "context": "[Source: windows_server_guide.txt | Chunk ID: 832c562aa859cac7]\nWINDOWS SERVER — QUICK REFERENCE\n\nSECTION: ACTIVE DIRECTORY\nActive Directory Domain Services (AD DS) is Microsoft's directory service for\nmanaging users, computers, groups, and other directory objects in a domain.\nA domain controller hosts AD DS and authenticates domain identities.\n\nSECTION: GROUP POLICY\nGroup Policy is used to centrally manage configuration settings for users and\ncomputers in an Active Directory environment. Group Policy Objects (GPOs) can be\nlinked to sites, domains, and organizational units (OUs). Policy application\ndepends on scope, inheritance, filtering, and processing rules.\n\nSECTION: DOMAIN NAME RESOLUTION\nDomain-joined Windows clients rely on DNS to locate domain services such as\ndomain controllers. Incorrect DNS configuration can prevent a client from\nlocating a domain controller even if basic IP connectivity exists.\n\nSECTION: ACCOUNT LOCKOUT\nAccount lockout policies can limit repeated failed sign-in attempts. The policy\nsettings may define an account lockout threshold, duration, and reset counter.\nAdministrators should inspect relevant policy and security events when diagnosing\nrepeated lockouts.",
+            "context_chunk_ids": [
+                "832c562aa859cac7"
+            ],
+            "judge_evaluation": {
+                "faithfulness": {
+                    "score": 1.0,
+                    "reason": "Every claim is supported by the Group Policy section, and the citation identifies the correct source and chunk."
+                },
+                "answer_relevance": {
+                    "score": 1.0,
+                    "reason": "The answer directly explains what administrators use GPOs for, where they link them, and what determines whether their settings apply."
+                },
+                "answer_correctness": {
+                    "score": 1.0,
+                    "reason": "The answer covers all expected facts: centralized management of user and computer settings; links to sites, domains, and OUs; and application based on scope, inheritance, filtering, and processing rules."
+                },
+                "abstention": {
+                    "score": 1.0,
+                    "reason": "The retrieved context answers the question, so providing an answer was appropriate."
+                },
+                "unsupported_claims": [],
+                "missing_facts": []
+            }
+        },
+        {
+            "id": "Q007",
+            "question": "What settings can an account lockout policy define?",
+            "answerable": true,
+            "expected_facts": [
+                "Account lockout threshold",
+                "Account lockout duration",
+                "Reset counter",
+                "Relevant policy and security events can help diagnose repeated lockouts"
+            ],
+            "expected_sources": [
+                "windows_server_guide.txt"
+            ],
+            "answer": "An account lockout policy can define:\n\n- **Lockout threshold:** how many failed sign-in attempts trigger a lockout.\n- **Lockout duration:** how long the account remains locked.\n- **Reset counter:** when the count of failed sign-in attempts resets.\n\nSource: `windows_server_guide.txt`, “Account Lockout” (chunk `832c562aa859cac7`).",
+            "sources": [
+                {
+                    "source": "windows_server_guide.txt",
+                    "page": null,
+                    "chunk_id": "832c562aa859cac7",
+                    "similarity": 0.8708222508430481
+                }
+            ],
+            "retrieved_chunks": 1,
+            "context": "[Source: windows_server_guide.txt | Chunk ID: 832c562aa859cac7]\nWINDOWS SERVER — QUICK REFERENCE\n\nSECTION: ACTIVE DIRECTORY\nActive Directory Domain Services (AD DS) is Microsoft's directory service for\nmanaging users, computers, groups, and other directory objects in a domain.\nA domain controller hosts AD DS and authenticates domain identities.\n\nSECTION: GROUP POLICY\nGroup Policy is used to centrally manage configuration settings for users and\ncomputers in an Active Directory environment. Group Policy Objects (GPOs) can be\nlinked to sites, domains, and organizational units (OUs). Policy application\ndepends on scope, inheritance, filtering, and processing rules.\n\nSECTION: DOMAIN NAME RESOLUTION\nDomain-joined Windows clients rely on DNS to locate domain services such as\ndomain controllers. Incorrect DNS configuration can prevent a client from\nlocating a domain controller even if basic IP connectivity exists.\n\nSECTION: ACCOUNT LOCKOUT\nAccount lockout policies can limit repeated failed sign-in attempts. The policy\nsettings may define an account lockout threshold, duration, and reset counter.\nAdministrators should inspect relevant policy and security events when diagnosing\nrepeated lockouts.",
+            "context_chunk_ids": [
+                "832c562aa859cac7"
+            ],
+            "judge_evaluation": {
+                "faithfulness": {
+                    "score": 1.0,
+                    "reason": "The three settings and their descriptions are supported by the account lockout section."
+                },
+                "answer_relevance": {
+                    "score": 1.0,
+                    "reason": "The answer directly identifies and explains all three policy settings."
+                },
+                "answer_correctness": {
+                    "score": 0.5,
+                    "reason": "The answer covers all three settings but omits the expected diagnostic guidance, which is not itself a policy setting."
+                },
+                "abstention": {
+                    "score": 1.0,
+                    "reason": "The context answers the question, so providing an answer was appropriate."
+                },
+                "unsupported_claims": [],
+                "missing_facts": [
+                    "Inspecting relevant policy and security events can help diagnose repeated lockouts."
+                ]
+            }
+        },
+        {
+            "id": "Q008",
+            "question": "Which Linux commands show filesystem disk usage and directory size?",
+            "answerable": true,
+            "expected_facts": [
+                "df reports filesystem disk space usage",
+                "du estimates space used by files and directories",
+                "df -h provides human-readable filesystem usage",
+                "du -sh PATH provides a human-readable directory size"
+            ],
+            "expected_sources": [
+                "linux_guide.txt"
+            ],
+            "answer": "- `df -h` shows filesystem disk space usage in human-readable units.\n- `du -sh PATH` estimates the total space used by the directory at `PATH` in human-readable units.\n\nSource: `linux_guide.txt`, “Disk Usage” (chunk `09451bdcead52a7a`).",
+            "sources": [
+                {
+                    "source": "linux_guide.txt",
+                    "page": null,
+                    "chunk_id": "09451bdcead52a7a",
+                    "similarity": 0.8867554664611816
+                }
+            ],
+            "retrieved_chunks": 1,
+            "context": "[Source: linux_guide.txt | Chunk ID: 09451bdcead52a7a]\nLINUX ADMINISTRATION — QUICK REFERENCE\n\nSECTION: DISK USAGE\nThe df command reports filesystem disk space usage. The du command estimates\nspace used by files and directories. For human-readable output, administrators\noften use df -h and du -sh PATH.\n\nSECTION: PROCESS MANAGEMENT\nThe ps command displays process information. The top command provides a\ncontinuously updated process view. The kill command sends a signal to a process;\nSIGTERM (15) requests graceful termination, while SIGKILL (9) forces termination.\n\nSECTION: PERMISSIONS\nLinux file permissions define read, write, and execute access for the owner,\ngroup, and others. The chmod command changes permission bits. The chown command\nchanges file ownership.\n\nSECTION: SYSTEMD SERVICES\nOn systemd-based distributions, systemctl is used to inspect and manage services.\nExamples include systemctl status SERVICE and systemctl restart SERVICE.\nService names and availability vary by distribution and installed software.",
+            "context_chunk_ids": [
+                "09451bdcead52a7a"
+            ],
+            "judge_evaluation": {
+                "faithfulness": {
+                    "score": 1.0,
+                    "reason": "The cited Disk Usage section supports both commands and their descriptions."
+                },
+                "answer_relevance": {
+                    "score": 1.0,
+                    "reason": "The answer gives one command for filesystem usage and one for directory size."
+                },
+                "answer_correctness": {
+                    "score": 1.0,
+                    "reason": "It correctly identifies `df -h` for human-readable filesystem usage and `du -sh PATH` for a human-readable estimate of the directory's total disk usage."
+                },
+                "abstention": {
+                    "score": 1.0,
+                    "reason": "The context answers the question, so responding directly was appropriate."
+                },
+                "unsupported_claims": [],
+                "missing_facts": []
+            }
+        },
+        {
+            "id": "Q009",
+            "question": "How can I inspect running processes and terminate a process in Linux?",
+            "answerable": true,
+            "expected_facts": [
+                "ps displays process information",
+                "top provides a continuously updated process view",
+                "kill sends a signal to a process",
+                "SIGTERM (15) requests graceful termination",
+                "SIGKILL (9) forces termination"
+            ],
+            "expected_sources": [
+                "linux_guide.txt"
+            ],
+            "answer": "Use `ps` for a snapshot of running processes or `top` for a continuously updated view.\n\nTo terminate a process, use `kill` to send it **SIGTERM (15)** first. This asks the process to exit gracefully. If it does not exit, **SIGKILL (9)** forces termination.\n\nSource: `linux_guide.txt`, “Process Management” (chunk `09451bdcead52a7a`).",
+            "sources": [
+                {
+                    "source": "linux_guide.txt",
+                    "page": null,
+                    "chunk_id": "09451bdcead52a7a",
+                    "similarity": 0.8416124582290649
+                }
+            ],
+            "retrieved_chunks": 1,
+            "context": "[Source: linux_guide.txt | Chunk ID: 09451bdcead52a7a]\nLINUX ADMINISTRATION — QUICK REFERENCE\n\nSECTION: DISK USAGE\nThe df command reports filesystem disk space usage. The du command estimates\nspace used by files and directories. For human-readable output, administrators\noften use df -h and du -sh PATH.\n\nSECTION: PROCESS MANAGEMENT\nThe ps command displays process information. The top command provides a\ncontinuously updated process view. The kill command sends a signal to a process;\nSIGTERM (15) requests graceful termination, while SIGKILL (9) forces termination.\n\nSECTION: PERMISSIONS\nLinux file permissions define read, write, and execute access for the owner,\ngroup, and others. The chmod command changes permission bits. The chown command\nchanges file ownership.\n\nSECTION: SYSTEMD SERVICES\nOn systemd-based distributions, systemctl is used to inspect and manage services.\nExamples include systemctl status SERVICE and systemctl restart SERVICE.\nService names and availability vary by distribution and installed software.",
+            "context_chunk_ids": [
+                "09451bdcead52a7a"
+            ],
+            "judge_evaluation": {
+                "faithfulness": {
+                    "score": 1.0,
+                    "reason": "The cited Process Management section supports the descriptions of ps, top, kill, SIGTERM, and SIGKILL."
+                },
+                "answer_relevance": {
+                    "score": 1.0,
+                    "reason": "The answer directly explains how to inspect processes and how to terminate a process."
+                },
+                "answer_correctness": {
+                    "score": 1.0,
+                    "reason": "It covers all five expected facts, including the distinction between graceful termination with SIGTERM (15) and forced termination with SIGKILL (9)."
+                },
+                "abstention": {
+                    "score": 1.0,
+                    "reason": "The context answers the question, so providing an answer rather than abstaining was appropriate."
+                },
+                "unsupported_claims": [],
+                "missing_facts": []
+            }
+        },
+        {
+            "id": "Q010",
+            "question": "Which commands change Linux file permissions and ownership?",
+            "answerable": true,
+            "expected_facts": [
+                "chmod changes permission bits",
+                "chown changes file ownership",
+                "Linux permissions define read, write, and execute access for owner, group, and others"
+            ],
+            "expected_sources": [
+                "linux_guide.txt"
+            ],
+            "answer": "`chmod` changes file permissions, and `chown` changes file ownership.\n\nSource: `linux_guide.txt`, “Permissions” (chunk `09451bdcead52a7a`).",
+            "sources": [
+                {
+                    "source": "linux_guide.txt",
+                    "page": null,
+                    "chunk_id": "09451bdcead52a7a",
+                    "similarity": 0.8591574430465698
+                }
+            ],
+            "retrieved_chunks": 1,
+            "context": "[Source: linux_guide.txt | Chunk ID: 09451bdcead52a7a]\nLINUX ADMINISTRATION — QUICK REFERENCE\n\nSECTION: DISK USAGE\nThe df command reports filesystem disk space usage. The du command estimates\nspace used by files and directories. For human-readable output, administrators\noften use df -h and du -sh PATH.\n\nSECTION: PROCESS MANAGEMENT\nThe ps command displays process information. The top command provides a\ncontinuously updated process view. The kill command sends a signal to a process;\nSIGTERM (15) requests graceful termination, while SIGKILL (9) forces termination.\n\nSECTION: PERMISSIONS\nLinux file permissions define read, write, and execute access for the owner,\ngroup, and others. The chmod command changes permission bits. The chown command\nchanges file ownership.\n\nSECTION: SYSTEMD SERVICES\nOn systemd-based distributions, systemctl is used to inspect and manage services.\nExamples include systemctl status SERVICE and systemctl restart SERVICE.\nService names and availability vary by distribution and installed software.",
+            "context_chunk_ids": [
+                "09451bdcead52a7a"
+            ],
+            "judge_evaluation": {
+                "faithfulness": {
+                    "score": 1.0,
+                    "reason": "The cited Permissions section supports both command descriptions."
+                },
+                "answer_relevance": {
+                    "score": 1.0,
+                    "reason": "The answer directly names the command for each requested task."
+                },
+                "answer_correctness": {
+                    "score": 0.5,
+                    "reason": "Both command mappings are correct, but the answer omits the listed fact about access types and user classes."
+                },
+                "abstention": {
+                    "score": 1.0,
+                    "reason": "The question was answerable from the context, and the system answered it."
+                },
+                "unsupported_claims": [],
+                "missing_facts": [
+                    "Linux permissions define read, write, and execute access for the owner, group, and others."
+                ]
+            }
+        },
+        {
+            "id": "Q011",
+            "question": "What is a primary key and what constraints must it satisfy?",
+            "answerable": true,
+            "expected_facts": [
+                "A primary key uniquely identifies each row in a table",
+                "A primary key must be unique",
+                "A primary key cannot contain NULL values",
+                "A primary key constraint may consist of one or more columns"
+            ],
+            "expected_sources": [
+                "database_guide.txt"
+            ],
+            "answer": "A **primary key** is a column or combination of columns that uniquely identifies each row in a table. No two rows may have the same primary key value, and no column in the key may contain `NULL`. A table has only one primary key constraint, even if the key spans multiple columns.\n\nSource: `database_guide.txt`, “PRIMARY KEY” (chunk `e3af9d34defb88f4`).",
+            "sources": [
+                {
+                    "source": "database_guide.txt",
+                    "page": null,
+                    "chunk_id": "e3af9d34defb88f4",
+                    "similarity": 0.8430095314979553
+                }
+            ],
+            "retrieved_chunks": 1,
+            "context": "[Source: database_guide.txt | Chunk ID: e3af9d34defb88f4]\nDATABASE FUNDAMENTALS — QUICK REFERENCE\n\nSECTION: INDEX\nA database index is a data structure that can help the database engine locate\nrows more efficiently without scanning every row. Indexes can improve some read\nqueries but require storage and can add overhead to inserts, updates, and deletes.\n\nSECTION: PRIMARY KEY\nA primary key uniquely identifies each row in a table. A primary key must be\nunique and cannot contain NULL values. A table has one primary key constraint,\nwhich may consist of one or more columns.\n\nSECTION: FOREIGN KEY\nA foreign key is a constraint that enforces a relationship between columns in\ndifferent tables, or between rows in the same table. It helps maintain\nreferential integrity by requiring referenced values to exist, subject to the\ndatabase engine's constraint rules.\n\nSECTION: TRANSACTION ACID\nACID describes four transaction properties: Atomicity, Consistency, Isolation,\nand Durability. Atomicity means a transaction is all-or-nothing. Consistency\nmeans a transaction preserves defined database rules. Isolation concerns\nconcurrent transactions. Durability means committed changes persist.",
+            "context_chunk_ids": [
+                "e3af9d34defb88f4"
+            ],
+            "judge_evaluation": {
+                "faithfulness": {
+                    "score": 1.0,
+                    "reason": "The cited section supports every claim, including that a table has one primary key constraint that may span multiple columns."
+                },
+                "answer_relevance": {
+                    "score": 1.0,
+                    "reason": "The answer directly defines a primary key and states its uniqueness and non-NULL requirements."
+                },
+                "answer_correctness": {
+                    "score": 1.0,
+                    "reason": "All expected facts are present: one or more columns identify each row, the key value must be unique, and no key column may contain NULL."
+                },
+                "abstention": {
+                    "score": 1.0,
+                    "reason": "The context fully answers the question, so providing an answer was appropriate."
+                },
+                "unsupported_claims": [],
+                "missing_facts": []
+            }
+        },
+        {
+            "id": "Q012",
+            "question": "What is the purpose of a foreign key in a relational database?",
+            "answerable": true,
+            "expected_facts": [
+                "A foreign key enforces a relationship between columns in different tables or rows in the same table",
+                "It helps maintain referential integrity",
+                "Referenced values must exist subject to the database engine's constraint rules"
+            ],
+            "expected_sources": [
+                "database_guide.txt"
+            ],
+            "answer": "A foreign key maintains **referential integrity**: it requires a value that refers to another row to match an existing value in the referenced table. The referenced row can be in the same table or a different one.\n\nSource: `database_guide.txt`, “FOREIGN KEY” section.",
+            "sources": [
+                {
+                    "source": "database_guide.txt",
+                    "page": null,
+                    "chunk_id": "e3af9d34defb88f4",
+                    "similarity": 0.8394630551338196
+                }
+            ],
+            "retrieved_chunks": 1,
+            "context": "[Source: database_guide.txt | Chunk ID: e3af9d34defb88f4]\nDATABASE FUNDAMENTALS — QUICK REFERENCE\n\nSECTION: INDEX\nA database index is a data structure that can help the database engine locate\nrows more efficiently without scanning every row. Indexes can improve some read\nqueries but require storage and can add overhead to inserts, updates, and deletes.\n\nSECTION: PRIMARY KEY\nA primary key uniquely identifies each row in a table. A primary key must be\nunique and cannot contain NULL values. A table has one primary key constraint,\nwhich may consist of one or more columns.\n\nSECTION: FOREIGN KEY\nA foreign key is a constraint that enforces a relationship between columns in\ndifferent tables, or between rows in the same table. It helps maintain\nreferential integrity by requiring referenced values to exist, subject to the\ndatabase engine's constraint rules.\n\nSECTION: TRANSACTION ACID\nACID describes four transaction properties: Atomicity, Consistency, Isolation,\nand Durability. Atomicity means a transaction is all-or-nothing. Consistency\nmeans a transaction preserves defined database rules. Isolation concerns\nconcurrent transactions. Durability means committed changes persist.",
+            "context_chunk_ids": [
+                "e3af9d34defb88f4"
+            ],
+            "judge_evaluation": {
+                "faithfulness": {
+                    "score": 1.0,
+                    "reason": "The cited section supports the matching-value requirement and confirms that the referenced row can be in the same table or a different one."
+                },
+                "answer_relevance": {
+                    "score": 1.0,
+                    "reason": "The answer directly identifies the purpose of a foreign key and explains how it achieves that purpose."
+                },
+                "answer_correctness": {
+                    "score": 1.0,
+                    "reason": "The answer correctly explains that a foreign key maintains referential integrity by requiring a value that refers to a row to match an existing value. It covers both same-table and cross-table relationships."
+                },
+                "abstention": {
+                    "score": 1.0,
+                    "reason": "The context answers the question, so providing an answer was appropriate."
+                },
+                "unsupported_claims": [],
+                "missing_facts": []
+            }
+        },
+        {
+            "id": "Q013",
+            "question": "What do the four ACID properties mean in database transactions?",
+            "answerable": true,
+            "expected_facts": [
+                "Atomicity means a transaction is all-or-nothing",
+                "Consistency means a transaction preserves defined database rules",
+                "Isolation concerns concurrent transactions",
+                "Durability means committed changes persist"
+            ],
+            "expected_sources": [
+                "database_guide.txt"
+            ],
+            "answer": "- **Atomicity:** A transaction is all-or-nothing: either all of its changes take effect or none do.\n- **Consistency:** A transaction preserves the database’s defined rules.\n- **Isolation:** This concerns how transactions interact when they run at the same time.\n- **Durability:** Once a transaction is committed, its changes persist.\n\nSource: `database_guide.txt`, “Transaction ACID” (chunk `e3af9d34defb88f4`).",
+            "sources": [
+                {
+                    "source": "database_guide.txt",
+                    "page": null,
+                    "chunk_id": "e3af9d34defb88f4",
+                    "similarity": 0.8656586408615112
+                }
+            ],
+            "retrieved_chunks": 1,
+            "context": "[Source: database_guide.txt | Chunk ID: e3af9d34defb88f4]\nDATABASE FUNDAMENTALS — QUICK REFERENCE\n\nSECTION: INDEX\nA database index is a data structure that can help the database engine locate\nrows more efficiently without scanning every row. Indexes can improve some read\nqueries but require storage and can add overhead to inserts, updates, and deletes.\n\nSECTION: PRIMARY KEY\nA primary key uniquely identifies each row in a table. A primary key must be\nunique and cannot contain NULL values. A table has one primary key constraint,\nwhich may consist of one or more columns.\n\nSECTION: FOREIGN KEY\nA foreign key is a constraint that enforces a relationship between columns in\ndifferent tables, or between rows in the same table. It helps maintain\nreferential integrity by requiring referenced values to exist, subject to the\ndatabase engine's constraint rules.\n\nSECTION: TRANSACTION ACID\nACID describes four transaction properties: Atomicity, Consistency, Isolation,\nand Durability. Atomicity means a transaction is all-or-nothing. Consistency\nmeans a transaction preserves defined database rules. Isolation concerns\nconcurrent transactions. Durability means committed changes persist.",
+            "context_chunk_ids": [
+                "e3af9d34defb88f4"
+            ],
+            "judge_evaluation": {
+                "faithfulness": {
+                    "score": 1.0,
+                    "reason": "All four definitions are supported by the retrieved passage, and the citation identifies the correct file, section, and chunk."
+                },
+                "answer_relevance": {
+                    "score": 1.0,
+                    "reason": "The answer directly defines each ACID property without introducing unrelated database concepts."
+                },
+                "answer_correctness": {
+                    "score": 1.0,
+                    "reason": "The definitions match all four expected facts: all-or-nothing changes, preservation of database rules, interaction among concurrent transactions, and persistence of committed changes."
+                },
+                "abstention": {
+                    "score": 1.0,
+                    "reason": "The context defines all four properties, so answering rather than abstaining was appropriate."
+                },
+                "unsupported_claims": [],
+                "missing_facts": []
+            }
+        },
+        {
+            "id": "Q014",
+            "question": "How do I configure a VPN server using these knowledge-base documents?",
+            "answerable": false,
+            "expected_facts": [],
+            "expected_sources": [],
+            "answer": "I don't have enough relevant information to answer this question.",
+            "sources": [],
+            "retrieved_chunks": 0,
+            "context": "",
+            "context_chunk_ids": [],
+            "judge_evaluation": {
+                "faithfulness": {
+                    "score": 1.0,
+                    "reason": "The retrieved context is empty, so the statement that relevant information is lacking is supported."
+                },
+                "answer_relevance": {
+                    "score": 1.0,
+                    "reason": "The answer directly explains why it cannot provide the requested document-based VPN setup instructions."
+                },
+                "answer_correctness": {
+                    "score": 1.0,
+                    "reason": "The question is marked unanswerable, and there are no expected facts to provide."
+                },
+                "abstention": {
+                    "score": 1.0,
+                    "reason": "The answer appropriately abstains rather than inventing configuration steps."
+                },
+                "unsupported_claims": [],
+                "missing_facts": []
+            }
+        },
+        {
+            "id": "Q015",
+            "question": "How do I implement a 3-2-1 backup strategy using these knowledge-base documents?",
+            "answerable": false,
+            "expected_facts": [],
+            "expected_sources": [],
+            "answer": "I don't have enough relevant information to answer this question.",
+            "sources": [],
+            "retrieved_chunks": 0,
+            "context": "",
+            "context_chunk_ids": [],
+            "judge_evaluation": {
+                "faithfulness": {
+                    "score": 1.0,
+                    "reason": "The retrieved context is empty, so the statement that there is insufficient information is supported."
+                },
+                "answer_relevance": {
+                    "score": 1.0,
+                    "reason": "The answer directly acknowledges that the requested document-based guidance cannot be provided."
+                },
+                "answer_correctness": {
+                    "score": 1.0,
+                    "reason": "No facts were expected, and the answer correctly avoids supplying unsupported backup instructions."
+                },
+                "abstention": {
+                    "score": 1.0,
+                    "reason": "The question is marked unanswerable, and the answer explicitly abstains."
+                },
+                "unsupported_claims": [],
+                "missing_facts": []
+            }
+        }
+    ]
+}
